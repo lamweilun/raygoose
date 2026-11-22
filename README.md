@@ -6,7 +6,7 @@ A [raylib](https://github.com/raysan5/raylib) binding for the
 [Goose](https://github.com/aardappel/goose) language, generated from raylib's
 own headers.
 
-Pinned to raylib `4bfb72d8` (v6.5-dev), built from the `vendor/raylib` submodule,
+Pinned to raylib `e9ada755` (v6.5-dev), built from the `vendor/raylib` submodule,
 and tested with Goose `v2026.4`.
 
 ## Platforms
