@@ -622,6 +622,7 @@ let CUBEMAP_LAYOUT_LINE_VERTICAL: i32 = 1;
 let CUBEMAP_LAYOUT_LINE_HORIZONTAL: i32 = 2;
 let CUBEMAP_LAYOUT_CROSS_THREE_BY_FOUR: i32 = 3;
 let CUBEMAP_LAYOUT_CROSS_FOUR_BY_THREE: i32 = 4;
+let CUBEMAP_LAYOUT_PANORAMA: i32 = 5;
 
 // FontType
 let FONT_DEFAULT: i32 = 0;
@@ -968,6 +969,7 @@ extern fn GetWindowScaleDPI() -> Vector2;
 extern fn GetMonitorName(monitor: i32) -> u64;
 extern fn SetClipboardText(text: const u8&);
 extern fn GetClipboardText() -> u64;
+extern fn SetClipboardImage(image: Image) -> bool;
 extern fn GetClipboardImage() -> Image;
 extern fn EnableEventWaiting();
 extern fn DisableEventWaiting();
@@ -1782,6 +1784,7 @@ extern fn rlLoadTextureDepth(width: i32, height: i32, useRenderBuffer: bool) -> 
 extern fn rlLoadTextureCubemap(data: const u8&, size: i32, format: i32, mipmapCount: i32) -> u32;
 extern fn rlUpdateTexture(id: u32, offsetX: i32, offsetY: i32, width: i32, height: i32, format: i32, data: const u8&);
 extern fn rlGetGlTextureFormats(format: i32, glInternalFormat: u32&, glFormat: u32&, glType: u32&);
+extern fn rlGetPixelDataSize(width: i32, height: i32, format: i32) -> i32;
 extern fn rlGetPixelFormatName(format: u32) -> u64;
 extern fn rlUnloadTexture(id: u32);
 extern fn rlGenTextureMipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: i32&);

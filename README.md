@@ -6,7 +6,7 @@ A [raylib](https://github.com/raysan5/raylib) binding for the
 [Goose](https://github.com/aardappel/goose) language, generated from raylib's
 own headers.
 
-Pinned to raylib `e9ada755` (v6.5-dev), built from the `vendor/raylib` submodule,
+Pinned to raylib `1bae02e` (v6.5-dev), built from the `vendor/raylib` submodule,
 and tested with Goose `v2026.6`.
 
 ## Platforms
@@ -45,9 +45,9 @@ Three headers, plus what they need to be usable:
 
 | header | how | contents |
 |---|---|---|
-| `raylib.h` | `extern fn` | 607 functions — core/window, shapes, textures, text, models, audio, camera, gestures — 35 structs, 22 enums |
+| `raylib.h` | `extern fn` | 608 functions — core/window, shapes, textures, text, models, audio, camera, gestures — 35 structs, 22 enums |
 | `raymath.h` | Goose port, `namespace raymath` | 146 functions over the same `Vector2/3/4/Matrix/Quaternion` types |
-| `rlgl.h` | `extern fn` | 162 functions, `rlVertexBuffer`/`rlDrawCall`/`rlRenderBatch`, 12 enums and the `RL_*` constants |
+| `rlgl.h` | `extern fn` | 163 functions, `rlVertexBuffer`/`rlDrawCall`/`rlRenderBatch`, 12 enums and the `RL_*` constants |
 | types and constants | generated | 38 structs and ~530 constants (enums, `FLAG_*`, `RL_*`, the 26 color macros) |
 
 Nine of the 38 structs contain C padding and cross by pointer through
@@ -159,7 +159,7 @@ headers, so a wrong layout breaks the build instead of the drawing.
    Goose's own `str(...)` and append `"\0"` for the C string.
 3. **NULL pointers.** Goose references are never null, so functions that accept
    NULL (`LoadFontEx` with no codepoints, shader value pointers) go through
-   shims. `src/shims.c` holds all of them; 85 of the 769 functions use one, plus
+   shims. `src/shims.c` holds all of them; 85 of the 771 functions use one, plus
    the `trace_log` wrapper.
 
 Everything else is a direct `extern fn` call — the same call the C compiler
