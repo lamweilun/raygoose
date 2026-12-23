@@ -3,7 +3,7 @@
 
 Outputs (all generated, do not edit):
   raylib.goose        structs, constants, extern declarations and shims' wrappers
-  src/shims.c         C adapters for variadics, padded structs and callbacks
+  src/shims.c         C adapters for variadics, padded structs and pointer arguments
   src/layout_check.c  static asserts that the generator's layout model matches C
 
 Model (docs/reference.md section 24, docs/goose_spec.md 7.10):
@@ -63,6 +63,11 @@ PTR = 8  # 64-bit targets only; see the guard in layout_check.c
 # never crosses directly: the shim widens to int64_t/uint64_t.
 LONG_TYPES = {"long": "i64", "unsigned long": "u64"}
 
+# Functions with a loader parameter that is not a function-pointer typedef.
+# Its only usable address, rlGetProcAddress, calls the loader, so a Goose
+# trampoline would recurse.
+UNSUPPORTED = {"rlLoadExtensions"}
+
 
 def goose_name(name):
     return name + "_" if name in KEYWORDS else name
@@ -114,7 +119,7 @@ class Type:
             return SCALARS[self.base][1]
         if self.base in structs:
             return structs[self.base].size
-        return PTR  # unknown C type (function pointer typedef): an opaque word
+        return PTR  # unknown C type: an opaque word
 
     def align(self, structs):
         if self.ptr:
@@ -133,7 +138,7 @@ class Type:
             return SCALARS[self.base][0]
         if self.base in structs:
             return self.base
-        return "u64"  # function pointer typedef: an opaque token
+        return "u64"  # unknown C type: an opaque token
 
 
 class Struct:
@@ -165,10 +170,12 @@ class Struct:
         self.size = (off + max_align - 1) // max_align * max_align
 
 
-def parse(path, structs, funcs, enums, defines):
+def parse(path, structs, funcs, enums, defines, funcptrs):
     src = path.read_text()
     src = re.sub(r"/\*.*?\*/", " ", src, flags=re.S | re.I)
     src = re.sub(r"//[^\n]*", " ", src)
+    for m in re.finditer(r"typedef\s+[^;]*?\(\*\s*(\w+)\s*\)\s*\(", src):
+        funcptrs.add(m.group(1))
     # rlgl.h declares its functions and carries the implementation below a
     # guard at the end: drop it.
     markers = list(re.finditer(r"#if\s+defined\(([A-Z_]+)_IMPLEMENTATION\)", src))
@@ -395,43 +402,6 @@ fn LoadMusicStream(path: const u8[:]) -> Music {
     let t = str(path, \"\\0\");
     return LoadMusicStream(t[0]);
 }
-
-// ------------------------------ callbacks
-// Goose has no function-pointer values, so a raylib callback is a fixed export
-// the program defines; the C trampoline in src/callbacks/ calls it. A program
-// that installs one must define the matching export:
-//
-//   export fn raylib_trace_log_callback(level: i32, text: u64)
-//   export fn raylib_load_file_data_callback(file_name: u64) -> const u8[:]
-//   export fn raylib_save_file_data_callback(file_name: u64, data: u64, data_size: i32) -> bool
-//   export fn raylib_load_file_text_callback(file_name: u64) -> const u8[:]
-//   export fn raylib_save_file_text_callback(file_name: u64, text: u64) -> bool
-//
-// A setter whose export the program does not define installs nothing and says
-// so on stderr: `goose run` cannot bind exports at all (the package's library
-// loads before the program is compiled into the same process), so a program
-// that installs a callback needs `goose build`.
-//
-// C strings arrive as u64 and are valid only during the call; read them with
-// ffi::cstr or ffi::bytes. Returned slices are copied before the trampoline
-// returns, so a global buffer is enough. The audio processor callbacks are not
-// bound: raylib runs them on the mixer thread and they edit the buffer in
-// place.
-
-extern fn rg_set_trace_log_callback() = \"rg_set_trace_log_callback\";
-fn SetTraceLogCallback() { rg_set_trace_log_callback(); }
-
-extern fn rg_set_load_file_data_callback() = \"rg_set_load_file_data_callback\";
-fn SetLoadFileDataCallback() { rg_set_load_file_data_callback(); }
-
-extern fn rg_set_save_file_data_callback() = \"rg_set_save_file_data_callback\";
-fn SetSaveFileDataCallback() { rg_set_save_file_data_callback(); }
-
-extern fn rg_set_load_file_text_callback() = \"rg_set_load_file_text_callback\";
-fn SetLoadFileTextCallback() { rg_set_load_file_text_callback(); }
-
-extern fn rg_set_save_file_text_callback() = \"rg_set_save_file_text_callback\";
-fn SetSaveFileTextCallback() { rg_set_save_file_text_callback(); }
 """
 
 C_EXTRAS = """
@@ -497,10 +467,10 @@ class Mapper:
 
 
 def main():
-    structs, funcs, enums, defines = {}, [], [], []
+    structs, funcs, enums, defines, funcptrs = {}, [], [], [], set()
     headers = [ENGINE / "raylib.h", ENGINE / "rlgl.h"]
     for h in headers:
-        parse(h, structs, funcs, enums, defines)
+        parse(h, structs, funcs, enums, defines, funcptrs)
 
     for st in structs.values():
         if st.alias_of is None and st.fields:
@@ -563,11 +533,20 @@ def main():
     out.append("")
     out.append("// --------------------------- externs")
     shims = []      # C code of every adapter
+    bound = 0
     for f in funcs:
         name = f["name"]
         params = f["params"]
         if any(p["vararg"] for p in params):
             continue  # variadics get hand-written shims below
+        # Goose has no function-pointer values, and since Goose v2026.5 C
+        # called by Goose cannot call an export back, so no callback can work.
+        if name in UNSUPPORTED or any(
+                "(*" in p["type"].replace(" ", "")
+                or not funcptrs.isdisjoint(re.findall(r"[A-Za-z_]\w*", p["type"]))
+                for p in params):
+            continue
+        bound += 1
         ret_goose, ret_mode = mapr.ret(f["ret"])
         mapped = [mapr.param(p) for p in params]
         modes = [m for _, m in mapped]
@@ -634,7 +613,7 @@ def main():
     OUT_LAYOUT.write_text("\n".join(lc) + "\n")
 
     print(f"gen: {len([s for s in structs.values() if s.fields])} structs, "
-          f"{len(funcs)} functions, {sum(len(i) for _, i in enums)} constants, "
+          f"{bound} functions, {sum(len(i) for _, i in enums)} constants, "
           f"{len(shims)} shims", file=sys.stderr)
     padded = sorted(s.name for s in structs.values() if s.padded)
     print("gen: padded structs:", ", ".join(padded), file=sys.stderr)

@@ -28,7 +28,7 @@ jobs:
       - name: Build goose
         shell: bash
         run: |
-          git clone --depth 1 https://github.com/aardappel/goose.git "$RUNNER_TEMP/goose"
+          git clone --branch v2026.6 --depth 1 https://github.com/aardappel/goose.git "$RUNNER_TEMP/goose"
           cmake -S "$RUNNER_TEMP/goose" -B "$RUNNER_TEMP/goose/build" -DCMAKE_BUILD_TYPE=Release
           cmake --build "$RUNNER_TEMP/goose/build" --config Release -j 4
           # multi-config generators put the binary in Release/
@@ -43,7 +43,7 @@ jobs:
       - name: Build every example
         shell: bash
         run: |
-          for f in examples/basic.goose examples/demo.goose examples/hard_cases.goose examples/smoke.goose examples/callbacks.goose; do
+          for f in examples/basic.goose examples/demo.goose examples/hard_cases.goose examples/smoke.goose; do
             goose build "$f"
           done
 
@@ -54,8 +54,6 @@ jobs:
       - name: Run the headless tests
         shell: bash
         run: |
-          for name in smoke callbacks; do
-            exe="examples/$name"
-            [ -f "$exe.exe" ] && exe="$exe.exe"
-            "./$exe"
-          done
+          exe="examples/smoke"
+          [ -f "$exe.exe" ] && exe="$exe.exe"
+          "./$exe"

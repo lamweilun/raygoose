@@ -287,15 +287,6 @@ void rg_SetAudioStreamPitch(void *p0, float pitch) {
 void rg_SetAudioStreamPan(void *p0, float pan) {
     SetAudioStreamPan(*(AudioStream *)p0, pan);
 }
-void rg_SetAudioStreamCallback(void *p0, AudioCallback callback) {
-    SetAudioStreamCallback(*(AudioStream *)p0, callback);
-}
-void rg_AttachAudioStreamProcessor(void *p0, AudioCallback processor) {
-    AttachAudioStreamProcessor(*(AudioStream *)p0, processor);
-}
-void rg_DetachAudioStreamProcessor(void *p0, AudioCallback processor) {
-    DetachAudioStreamProcessor(*(AudioStream *)p0, processor);
-}
 void rg_trace_log(int level, const char *text) { TraceLog(level, "%s", text); }
 
 

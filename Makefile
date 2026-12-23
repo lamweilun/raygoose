@@ -15,7 +15,6 @@ check:
 	goose build examples/demo.goose
 	goose build examples/hard_cases.goose
 	goose build examples/smoke.goose
-	goose build examples/callbacks.goose
 
 # The raymath port against the C library, 146 functions.
 check-math:
@@ -41,4 +40,4 @@ bump:
 	$(MAKE) check-math
 
 clean:
-	rm -f examples/basic examples/demo examples/hard_cases examples/smoke examples/callbacks
+	rm -f examples/basic examples/demo examples/hard_cases examples/smoke

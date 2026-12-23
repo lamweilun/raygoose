@@ -1039,7 +1039,6 @@ extern fn TakeScreenshot(fileName: const u8&);
 extern fn SetConfigFlags(flags: u32);
 extern fn OpenURL(url: const u8&);
 extern fn SetTraceLogLevel(logLevel: i32);
-extern fn SetTraceLogCallback(callback: u64);
 extern fn MemAlloc(size: u32) -> u64;
 extern fn MemRealloc(ptr: u8&, size: u32) -> u64;
 extern fn MemFree(ptr: u8&);
@@ -1050,10 +1049,6 @@ extern fn ExportDataAsCode(data: const u8&, dataSize: i32, fileName: const u8&) 
 extern fn LoadFileText(fileName: const u8&) -> u64;
 extern fn UnloadFileText(text: u8&);
 extern fn SaveFileText(fileName: const u8&, text: const u8&) -> bool;
-extern fn SetLoadFileDataCallback(callback: u64);
-extern fn SetSaveFileDataCallback(callback: u64);
-extern fn SetLoadFileTextCallback(callback: u64);
-extern fn SetSaveFileTextCallback(callback: u64);
 extern fn FileRename(fileName: const u8&, fileRename: const u8&) -> i32;
 extern fn FileRemove(fileName: const u8&) -> i32;
 extern fn FileCopy(srcPath: const u8&, dstPath: const u8&) -> i32;
@@ -1669,11 +1664,6 @@ extern fn SetAudioStreamVolume(stream: AudioStream&, volume: f32) = "rg_SetAudio
 extern fn SetAudioStreamPitch(stream: AudioStream&, pitch: f32) = "rg_SetAudioStreamPitch";
 extern fn SetAudioStreamPan(stream: AudioStream&, pan: f32) = "rg_SetAudioStreamPan";
 extern fn SetAudioStreamBufferSizeDefault(size: i32);
-extern fn SetAudioStreamCallback(stream: AudioStream&, callback: u64) = "rg_SetAudioStreamCallback";
-extern fn AttachAudioStreamProcessor(stream: AudioStream&, processor: u64) = "rg_AttachAudioStreamProcessor";
-extern fn DetachAudioStreamProcessor(stream: AudioStream&, processor: u64) = "rg_DetachAudioStreamProcessor";
-extern fn AttachAudioMixedProcessor(processor: u64);
-extern fn DetachAudioMixedProcessor(processor: u64);
 extern fn rlMatrixMode(mode: i32);
 extern fn rlPushMatrix();
 extern fn rlPopMatrix();
@@ -1757,7 +1747,6 @@ extern fn rlSetBlendFactors(glSrcFactor: i32, glDstFactor: i32, glEquation: i32)
 extern fn rlSetBlendFactorsSeparate(glSrcRGB: i32, glDstRGB: i32, glSrcAlpha: i32, glDstAlpha: i32, glEqRGB: i32, glEqAlpha: i32);
 extern fn rlglInit(width: i32, height: i32);
 extern fn rlglClose();
-extern fn rlLoadExtensions(loader: u8&);
 extern fn rlGetProcAddress(procName: const u8&) -> u64;
 extern fn rlGetVersion() -> i32;
 extern fn rlSetFramebufferWidth(width: i32);
@@ -1890,41 +1879,4 @@ fn LoadMusicStream(path: const u8[:]) -> Music {
     let t = str(path, "\0");
     return LoadMusicStream(t[0]);
 }
-
-// ------------------------------ callbacks
-// Goose has no function-pointer values, so a raylib callback is a fixed export
-// the program defines; the C trampoline in src/callbacks/ calls it. A program
-// that installs one must define the matching export:
-//
-//   export fn raylib_trace_log_callback(level: i32, text: u64)
-//   export fn raylib_load_file_data_callback(file_name: u64) -> const u8[:]
-//   export fn raylib_save_file_data_callback(file_name: u64, data: u64, data_size: i32) -> bool
-//   export fn raylib_load_file_text_callback(file_name: u64) -> const u8[:]
-//   export fn raylib_save_file_text_callback(file_name: u64, text: u64) -> bool
-//
-// A setter whose export the program does not define installs nothing and says
-// so on stderr: `goose run` cannot bind exports at all (the package's library
-// loads before the program is compiled into the same process), so a program
-// that installs a callback needs `goose build`.
-//
-// C strings arrive as u64 and are valid only during the call; read them with
-// ffi::cstr or ffi::bytes. Returned slices are copied before the trampoline
-// returns, so a global buffer is enough. The audio processor callbacks are not
-// bound: raylib runs them on the mixer thread and they edit the buffer in
-// place.
-
-extern fn rg_set_trace_log_callback() = "rg_set_trace_log_callback";
-fn SetTraceLogCallback() { rg_set_trace_log_callback(); }
-
-extern fn rg_set_load_file_data_callback() = "rg_set_load_file_data_callback";
-fn SetLoadFileDataCallback() { rg_set_load_file_data_callback(); }
-
-extern fn rg_set_save_file_data_callback() = "rg_set_save_file_data_callback";
-fn SetSaveFileDataCallback() { rg_set_save_file_data_callback(); }
-
-extern fn rg_set_load_file_text_callback() = "rg_set_load_file_text_callback";
-fn SetLoadFileTextCallback() { rg_set_load_file_text_callback(); }
-
-extern fn rg_set_save_file_text_callback() = "rg_set_save_file_text_callback";
-fn SetSaveFileTextCallback() { rg_set_save_file_text_callback(); }
 
