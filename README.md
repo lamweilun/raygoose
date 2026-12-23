@@ -82,7 +82,7 @@ Everything else in the raylib repository is examples, templates and resources.
 A program needs one import line; no build file of its own:
 
 ```goose
-import raylib from "https://github.com/lamweilun/raygoose@v0.1.1";
+import raylib from "https://github.com/lamweilun/raygoose@v0.2.0";
 
 fn main() {
     raylib::InitWindow(800, 450, "hello");
