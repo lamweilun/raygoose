@@ -188,9 +188,20 @@ raylib::DrawText(t, 20, 60, 20, raylib::GRAY);
 ```
 
 These are overloads under raylib's own names, so the raw form still works
-where you want it (`DrawText("hi\0"[0], ...)`): `InitWindow`, `DrawText`,
-`DrawTextEx`, `MeasureText`, `MeasureTextEx`, `LoadTexture`, `LoadImage`,
-`LoadFont`, `LoadSound`, `LoadMusicStream`.
+where you want it (`DrawText("hi\0"[0], ...)`). The slice overloads cover the
+window title, clipboard and URL, file and directory helpers, shaders, images,
+image text, fonts, models, waves and audio streams, the text and codepoint
+helpers, `DrawText`/`DrawTextEx`/`DrawTextPro`,
+`MeasureText`/`MeasureTextEx`, `trace_log`, and the matching `rlgl` string
+functions. Parameters that take raw binary data (for example
+`LoadImageFromMemory`'s `fileData`, `UpdateTexture`'s pixels, and the
+compression/hash helpers) remain `const u8&`, not strings.
+
+`GetFileName` and `GetFileExtension` are left raw because they return a pointer
+into the input path buffer, which would not outlive a temporary copy; use
+`GetFileName("path/file.glb\0"[0])` and keep the string alive. The other path
+returners (`GetFileNameWithoutExt`, `GetDirectoryPath`, `GetPrevDirectoryPath`)
+copy into raylib's static buffer and have slice overloads.
 
 ### Build
 

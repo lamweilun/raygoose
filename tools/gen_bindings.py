@@ -402,6 +402,459 @@ fn LoadMusicStream(path: const u8[:]) -> Music {
     let t = str(path, \"\\0\");
     return LoadMusicStream(t[0]);
 }
+fn LoadModel(path: const u8[:]) -> Model {
+    let t = str(path, \"\\0\");
+    return LoadModel(t[0]);
+}
+
+// Path, directory and string overloads for the rest of the raylib API.
+fn SetWindowTitle(title: const u8[:]) {
+    let t = str(title, \"\\0\");
+    SetWindowTitle(t[0]);
+}
+fn SetClipboardText(text: const u8[:]) {
+    let t = str(text, \"\\0\");
+    SetClipboardText(t[0]);
+}
+fn OpenURL(url: const u8[:]) {
+    let t = str(url, \"\\0\");
+    OpenURL(t[0]);
+}
+fn TakeScreenshot(fileName: const u8[:]) {
+    let t = str(fileName, \"\\0\");
+    TakeScreenshot(t[0]);
+}
+fn SetGamepadMappings(mappings: const u8[:]) -> i32 {
+    let t = str(mappings, \"\\0\");
+    return SetGamepadMappings(t[0]);
+}
+fn LoadFileData(fileName: const u8[:], dataSize: i32&) -> u64 {
+    let t = str(fileName, \"\\0\");
+    return LoadFileData(t[0], dataSize);
+}
+fn SaveFileData(fileName: const u8[:], data: const u8&, dataSize: i32) -> bool {
+    let t = str(fileName, \"\\0\");
+    return SaveFileData(t[0], data, dataSize);
+}
+fn ExportDataAsCode(data: const u8&, dataSize: i32, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportDataAsCode(data, dataSize, t[0]);
+}
+fn LoadFileText(fileName: const u8[:]) -> u64 {
+    let t = str(fileName, \"\\0\");
+    return LoadFileText(t[0]);
+}
+fn SaveFileText(fileName: const u8[:], text: const u8[:]) -> bool {
+    let f = str(fileName, \"\\0\");
+    let x = str(text, \"\\0\");
+    return SaveFileText(f[0], x[0]);
+}
+fn FileRename(fileName: const u8[:], fileRename: const u8[:]) -> i32 {
+    let a = str(fileName, \"\\0\");
+    let b = str(fileRename, \"\\0\");
+    return FileRename(a[0], b[0]);
+}
+fn FileRemove(fileName: const u8[:]) -> i32 {
+    let t = str(fileName, \"\\0\");
+    return FileRemove(t[0]);
+}
+fn FileCopy(srcPath: const u8[:], dstPath: const u8[:]) -> i32 {
+    let a = str(srcPath, \"\\0\");
+    let b = str(dstPath, \"\\0\");
+    return FileCopy(a[0], b[0]);
+}
+fn FileMove(srcPath: const u8[:], dstPath: const u8[:]) -> i32 {
+    let a = str(srcPath, \"\\0\");
+    let b = str(dstPath, \"\\0\");
+    return FileMove(a[0], b[0]);
+}
+fn FileTextReplace(fileName: const u8[:], search: const u8[:], replacement: const u8[:]) -> i32 {
+    let f = str(fileName, \"\\0\");
+    let s = str(search, \"\\0\");
+    let r = str(replacement, \"\\0\");
+    return FileTextReplace(f[0], s[0], r[0]);
+}
+fn FileTextFindIndex(fileName: const u8[:], search: const u8[:]) -> i32 {
+    let f = str(fileName, \"\\0\");
+    let s = str(search, \"\\0\");
+    return FileTextFindIndex(f[0], s[0]);
+}
+fn FileExists(fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return FileExists(t[0]);
+}
+fn DirectoryExists(dirPath: const u8[:]) -> bool {
+    let t = str(dirPath, \"\\0\");
+    return DirectoryExists(t[0]);
+}
+fn IsFileExtension(fileName: const u8[:], ext: const u8[:]) -> bool {
+    let a = str(fileName, \"\\0\");
+    let b = str(ext, \"\\0\");
+    return IsFileExtension(a[0], b[0]);
+}
+fn IsFileHidden(filePath: const u8[:]) -> bool {
+    let t = str(filePath, \"\\0\");
+    return IsFileHidden(t[0]);
+}
+fn GetFileLength(fileName: const u8[:]) -> i32 {
+    let t = str(fileName, \"\\0\");
+    return GetFileLength(t[0]);
+}
+fn GetFileModTime(fileName: const u8[:]) -> i64 {
+    let t = str(fileName, \"\\0\");
+    return GetFileModTime(t[0]);
+}
+fn MakeDirectory(dirPath: const u8[:]) -> i32 {
+    let t = str(dirPath, \"\\0\");
+    return MakeDirectory(t[0]);
+}
+fn ChangeDirectory(dirPath: const u8[:]) -> i32 {
+    let t = str(dirPath, \"\\0\");
+    return ChangeDirectory(t[0]);
+}
+fn IsPathFile(path: const u8[:]) -> bool {
+    let t = str(path, \"\\0\");
+    return IsPathFile(t[0]);
+}
+fn IsPathDirectory(path: const u8[:]) -> bool {
+    let t = str(path, \"\\0\");
+    return IsPathDirectory(t[0]);
+}
+fn IsPathAbsolute(path: const u8[:]) -> bool {
+    let t = str(path, \"\\0\");
+    return IsPathAbsolute(t[0]);
+}
+fn IsFileNameValid(fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return IsFileNameValid(t[0]);
+}
+fn LoadDirectoryFiles(dirPath: const u8[:]) -> FilePathList {
+    let t = str(dirPath, \"\\0\");
+    return LoadDirectoryFiles(t[0]);
+}
+fn LoadDirectoryFilesEx(basePath: const u8[:], filter: const u8[:], scanSubdirs: bool) -> FilePathList {
+    let a = str(basePath, \"\\0\");
+    let b = str(filter, \"\\0\");
+    return LoadDirectoryFilesEx(a[0], b[0], scanSubdirs);
+}
+fn GetDirectoryFileCount(dirPath: const u8[:]) -> u32 {
+    let t = str(dirPath, \"\\0\");
+    return GetDirectoryFileCount(t[0]);
+}
+fn GetDirectoryFileCountEx(basePath: const u8[:], filter: const u8[:], scanSubdirs: bool) -> u32 {
+    let a = str(basePath, \"\\0\");
+    let b = str(filter, \"\\0\");
+    return GetDirectoryFileCountEx(a[0], b[0], scanSubdirs);
+}
+fn LoadAutomationEventList(fileName: const u8[:]) -> AutomationEventList {
+    let t = str(fileName, \"\\0\");
+    return LoadAutomationEventList(t[0]);
+}
+fn ExportAutomationEventList(list: AutomationEventList, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportAutomationEventList(list, t[0]);
+}
+fn LoadShader(vsFileName: const u8[:], fsFileName: const u8[:]) -> Shader {
+    let a = str(vsFileName, \"\\0\");
+    let b = str(fsFileName, \"\\0\");
+    return LoadShader(a[0], b[0]);
+}
+fn LoadShaderFromMemory(vsCode: const u8[:], fsCode: const u8[:]) -> Shader {
+    let a = str(vsCode, \"\\0\");
+    let b = str(fsCode, \"\\0\");
+    return LoadShaderFromMemory(a[0], b[0]);
+}
+fn GetShaderLocation(shader: Shader&, uniformName: const u8[:]) -> i32 {
+    let t = str(uniformName, \"\\0\");
+    return GetShaderLocation(shader, t[0]);
+}
+fn GetShaderLocationAttrib(shader: Shader&, attribName: const u8[:]) -> i32 {
+    let t = str(attribName, \"\\0\");
+    return GetShaderLocationAttrib(shader, t[0]);
+}
+fn LoadImageRaw(fileName: const u8[:], width: i32, height: i32, format: i32, headerSize: i32) -> Image {
+    let t = str(fileName, \"\\0\");
+    return LoadImageRaw(t[0], width, height, format, headerSize);
+}
+fn LoadImageAnim(fileName: const u8[:], frames: i32&) -> Image {
+    let t = str(fileName, \"\\0\");
+    return LoadImageAnim(t[0], frames);
+}
+fn LoadImageFromMemory(fileType: const u8[:], fileData: const u8&, dataSize: i32) -> Image {
+    let t = str(fileType, \"\\0\");
+    return LoadImageFromMemory(t[0], fileData, dataSize);
+}
+fn LoadImageAnimFromMemory(fileType: const u8[:], fileData: const u8&, dataSize: i32, frames: i32&) -> Image {
+    let t = str(fileType, \"\\0\");
+    return LoadImageAnimFromMemory(t[0], fileData, dataSize, frames);
+}
+fn ExportImage(image: Image, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportImage(image, t[0]);
+}
+fn ExportImageToMemory(image: Image, fileType: const u8[:], fileSize: i32&) -> u64 {
+    let t = str(fileType, \"\\0\");
+    return ExportImageToMemory(image, t[0], fileSize);
+}
+fn ExportImageAsCode(image: Image, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportImageAsCode(image, t[0]);
+}
+fn LoadFontEx(fileName: const u8[:], fontSize: i32, codepoints: const i32&, codepointCount: i32) -> Font {
+    let t = str(fileName, \"\\0\");
+    return LoadFontEx(t[0], fontSize, codepoints, codepointCount);
+}
+fn ExportFontAsCode(font: Font, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportFontAsCode(font, t[0]);
+}
+fn DrawTextPro(font: Font, text: const u8[:], position: Vector2, origin: Vector2, rotation: f32, fontSize: f32, spacing: f32, tint: Color) {
+    let t = str(text, \"\\0\");
+    DrawTextPro(font, t[0], position, origin, rotation, fontSize, spacing, tint);
+}
+fn ExportMesh(mesh: Mesh&, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportMesh(mesh, t[0]);
+}
+fn ExportMeshAsCode(mesh: Mesh&, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportMeshAsCode(mesh, t[0]);
+}
+fn LoadMaterials(fileName: const u8[:], materialCount: i32&) -> u64 {
+    let t = str(fileName, \"\\0\");
+    return LoadMaterials(t[0], materialCount);
+}
+fn LoadModelAnimations(fileName: const u8[:], animCount: i32&) -> u64 {
+    let t = str(fileName, \"\\0\");
+    return LoadModelAnimations(t[0], animCount);
+}
+fn LoadWave(fileName: const u8[:]) -> Wave {
+    let t = str(fileName, \"\\0\");
+    return LoadWave(t[0]);
+}
+fn LoadWaveFromMemory(fileType: const u8[:], fileData: const u8&, dataSize: i32) -> Wave {
+    let t = str(fileType, \"\\0\");
+    return LoadWaveFromMemory(t[0], fileData, dataSize);
+}
+fn LoadMusicStreamFromMemory(fileType: const u8[:], data: const u8&, dataSize: i32) -> Music {
+    let t = str(fileType, \"\\0\");
+    return LoadMusicStreamFromMemory(t[0], data, dataSize);
+}
+fn ExportWave(wave: Wave, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportWave(wave, t[0]);
+}
+fn ExportWaveAsCode(wave: Wave, fileName: const u8[:]) -> bool {
+    let t = str(fileName, \"\\0\");
+    return ExportWaveAsCode(wave, t[0]);
+}
+fn rlGetProcAddress(procName: const u8[:]) -> u64 {
+    let t = str(procName, \"\\0\");
+    return rlGetProcAddress(t[0]);
+}
+fn rlGetLocationUniform(id: u32, uniformName: const u8[:]) -> i32 {
+    let t = str(uniformName, \"\\0\");
+    return rlGetLocationUniform(id, t[0]);
+}
+fn rlGetLocationAttrib(id: u32, attribName: const u8[:]) -> i32 {
+    let t = str(attribName, \"\\0\");
+    return rlGetLocationAttrib(id, t[0]);
+}
+fn rlLoadShader(code: const u8[:], type_: i32) -> u32 {
+    let t = str(code, \"\\0\");
+    return rlLoadShader(t[0], type_);
+}
+fn rlLoadShaderProgram(vsCode: const u8[:], fsCode: const u8[:]) -> u32 {
+    let a = str(vsCode, \"\\0\");
+    let b = str(fsCode, \"\\0\");
+    return rlLoadShaderProgram(a[0], b[0]);
+}
+
+// Text, image text, font data and static-buffer path overloads.
+fn GenImageText(width: i32, height: i32, text: const u8[:]) -> Image {
+    let t = str(text, \"\\0\");
+    return GenImageText(width, height, t[0]);
+}
+fn ImageText(text: const u8[:], fontSize: i32, color: Color) -> Image {
+    let t = str(text, \"\\0\");
+    return ImageText(t[0], fontSize, color);
+}
+fn ImageTextEx(font: Font, text: const u8[:], fontSize: f32, spacing: f32, tint: Color) -> Image {
+    let t = str(text, \"\\0\");
+    return ImageTextEx(font, t[0], fontSize, spacing, tint);
+}
+fn ImageDrawText(dst: Image&, text: const u8[:], posX: i32, posY: i32, fontSize: i32, color: Color) {
+    let t = str(text, \"\\0\");
+    ImageDrawText(dst, t[0], posX, posY, fontSize, color);
+}
+fn ImageDrawTextEx(dst: Image&, font: Font, text: const u8[:], position: Vector2, fontSize: f32, spacing: f32, tint: Color) {
+    let t = str(text, \"\\0\");
+    ImageDrawTextEx(dst, font, t[0], position, fontSize, spacing, tint);
+}
+fn ImageDrawTextPro(dst: Image&, font: Font, text: const u8[:], position: Vector2, origin: Vector2, rotation: f32, fontSize: f32, spacing: f32, tint: Color) {
+    let t = str(text, \"\\0\");
+    ImageDrawTextPro(dst, font, t[0], position, origin, rotation, fontSize, spacing, tint);
+}
+fn LoadFont(fileName: const u8[:]) -> Font {
+    let t = str(fileName, \"\\0\");
+    return LoadFont(t[0]);
+}
+fn LoadFontFromMemory(fileType: const u8[:], fileData: const u8&, dataSize: i32, fontSize: i32, codepoints: const i32&, codepointCount: i32) -> Font {
+    let t = str(fileType, \"\\0\");
+    return LoadFontFromMemory(t[0], fileData, dataSize, fontSize, codepoints, codepointCount);
+}
+fn LoadCodepoints(text: const u8[:], count: i32&) -> u64 {
+    let t = str(text, \"\\0\");
+    return LoadCodepoints(t[0], count);
+}
+fn GetCodepointCount(text: const u8[:]) -> i32 {
+    let t = str(text, \"\\0\");
+    return GetCodepointCount(t[0]);
+}
+fn GetCodepoint(text: const u8[:], codepointSize: i32&) -> i32 {
+    let t = str(text, \"\\0\");
+    return GetCodepoint(t[0], codepointSize);
+}
+fn GetCodepointNext(text: const u8[:], codepointSize: i32&) -> i32 {
+    let t = str(text, \"\\0\");
+    return GetCodepointNext(t[0], codepointSize);
+}
+fn GetCodepointPrevious(text: const u8[:], codepointSize: i32&) -> i32 {
+    let t = str(text, \"\\0\");
+    return GetCodepointPrevious(t[0], codepointSize);
+}
+fn LoadTextLines(text: const u8[:], count: i32&) -> u64 {
+    let t = str(text, \"\\0\");
+    return LoadTextLines(t[0], count);
+}
+fn TextCopy(dst: u8&, src: const u8[:]) -> i32 {
+    let t = str(src, \"\\0\");
+    return TextCopy(dst, t[0]);
+}
+fn TextIsEqual(text1: const u8[:], text2: const u8[:]) -> bool {
+    let a = str(text1, \"\\0\");
+    let b = str(text2, \"\\0\");
+    return TextIsEqual(a[0], b[0]);
+}
+fn TextLength(text: const u8[:]) -> u32 {
+    let t = str(text, \"\\0\");
+    return TextLength(t[0]);
+}
+fn TextSubtext(text: const u8[:], position: i32, length: i32) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextSubtext(t[0], position, length);
+}
+fn TextRemoveSpaces(text: const u8[:]) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextRemoveSpaces(t[0]);
+}
+fn GetTextBetween(text: const u8[:], begin: const u8[:], end: const u8[:]) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(begin, \"\\0\");
+    let c = str(end, \"\\0\");
+    return GetTextBetween(a[0], b[0], c[0]);
+}
+fn TextReplace(text: const u8[:], search: const u8[:], replacement: const u8[:]) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(search, \"\\0\");
+    let c = str(replacement, \"\\0\");
+    return TextReplace(a[0], b[0], c[0]);
+}
+fn TextReplaceAlloc(text: const u8[:], search: const u8[:], replacement: const u8[:]) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(search, \"\\0\");
+    let c = str(replacement, \"\\0\");
+    return TextReplaceAlloc(a[0], b[0], c[0]);
+}
+fn TextReplaceBetween(text: const u8[:], begin: const u8[:], end: const u8[:], replacement: const u8[:]) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(begin, \"\\0\");
+    let c = str(end, \"\\0\");
+    let d = str(replacement, \"\\0\");
+    return TextReplaceBetween(a[0], b[0], c[0], d[0]);
+}
+fn TextReplaceBetweenAlloc(text: const u8[:], begin: const u8[:], end: const u8[:], replacement: const u8[:]) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(begin, \"\\0\");
+    let c = str(end, \"\\0\");
+    let d = str(replacement, \"\\0\");
+    return TextReplaceBetweenAlloc(a[0], b[0], c[0], d[0]);
+}
+fn TextInsert(text: const u8[:], insert: const u8[:], position: i32) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(insert, \"\\0\");
+    return TextInsert(a[0], b[0], position);
+}
+fn TextInsertAlloc(text: const u8[:], insert: const u8[:], position: i32) -> u64 {
+    let a = str(text, \"\\0\");
+    let b = str(insert, \"\\0\");
+    return TextInsertAlloc(a[0], b[0], position);
+}
+fn TextJoin(textList: u64, count: i32, delimiter: const u8[:]) -> u64 {
+    let t = str(delimiter, \"\\0\");
+    return TextJoin(textList, count, t[0]);
+}
+fn TextSplit(text: const u8[:], delimiter: u8, count: i32&) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextSplit(t[0], delimiter, count);
+}
+fn TextAppend(text: u8&, append: const u8[:], position: i32&) {
+    let t = str(append, \"\\0\");
+    TextAppend(text, t[0], position);
+}
+fn TextFindIndex(text: const u8[:], search: const u8[:]) -> i32 {
+    let a = str(text, \"\\0\");
+    let b = str(search, \"\\0\");
+    return TextFindIndex(a[0], b[0]);
+}
+fn TextToUpper(text: const u8[:]) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextToUpper(t[0]);
+}
+fn TextToLower(text: const u8[:]) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextToLower(t[0]);
+}
+fn TextToPascal(text: const u8[:]) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextToPascal(t[0]);
+}
+fn TextToSnake(text: const u8[:]) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextToSnake(t[0]);
+}
+fn TextToCamel(text: const u8[:]) -> u64 {
+    let t = str(text, \"\\0\");
+    return TextToCamel(t[0]);
+}
+fn TextToInteger(text: const u8[:]) -> i32 {
+    let t = str(text, \"\\0\");
+    return TextToInteger(t[0]);
+}
+fn TextToFloat(text: const u8[:]) -> f32 {
+    let t = str(text, \"\\0\");
+    return TextToFloat(t[0]);
+}
+fn DecodeDataBase64(text: const u8[:], outputSize: i32&) -> u64 {
+    let t = str(text, \"\\0\");
+    return DecodeDataBase64(t[0], outputSize);
+}
+fn trace_log(level: i32, text: const u8[:]) {
+    let t = str(text, \"\\0\");
+    rg_trace_log(level, t[0]);
+}
+fn GetFileNameWithoutExt(filePath: const u8[:]) -> u64 {
+    let t = str(filePath, \"\\0\");
+    return GetFileNameWithoutExt(t[0]);
+}
+fn GetDirectoryPath(filePath: const u8[:]) -> u64 {
+    let t = str(filePath, \"\\0\");
+    return GetDirectoryPath(t[0]);
+}
+fn GetPrevDirectoryPath(dirPath: const u8[:]) -> u64 {
+    let t = str(dirPath, \"\\0\");
+    return GetPrevDirectoryPath(t[0]);
+}
 """
 
 C_EXTRAS = """
